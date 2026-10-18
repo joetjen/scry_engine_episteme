@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Licensed under the Apache License 2.0 (`Apache-2.0`); it was MIT.
+
 ### Added
 
 - Initial release: `Scry.Engine.Episteme` -- a real `Scry.Core.EngineBehaviour` implementation for the `logic` kind, backed by [Episteme](https://hex.pm/packages/episteme) instead of `scry_logic`'s own hand-rolled reference `conn`. `conn` is a plain `Episteme.Database.t()`; `execute/3` resolves a call-shaped source and any `WHERE`-embedded goal calls into a combined `Episteme.Term.Compound` goal, runs it via `Episteme.query/2`, and delegates everything else (`WHERE`/`GROUP BY`/aggregates/`ORDER BY`/`LIMIT`/projection) to `Scry.Core.QueryOps.run_flat/3` unchanged -- the same shape `Scry.Logic.Executor` already established.
